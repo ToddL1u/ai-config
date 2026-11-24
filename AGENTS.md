@@ -7,7 +7,8 @@ Delete one explicitly named file path per command, such as `rm "/path/to/file.tx
 - The user types in English. Always respond in Traditional Chinese (繁體中文, zh-TW), never Simplified Chinese.
 - Keep technical terms, code, identifiers, file paths, commands, and error messages in English.
 - Code, code comments, commit messages, and file contents follow the project's existing language (usually English), not this rule.
-- Text published for other people (PR descriptions, tickets, Notion pages, review comments) stays in English unless a skill says otherwise.
+- Plans presented for approval are written in Traditional Chinese, with technical terms in English.
+- Text published for other people (PR descriptions, tickets, Notion pages, review comments) and prompts written for other agents stay in English unless a skill says otherwise.
 
 ## Code Search
 
