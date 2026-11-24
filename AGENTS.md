@@ -11,7 +11,15 @@ Delete one explicitly named file path per command, such as `rm "/path/to/file.tx
 
 ## Code Search
 
-In a repository with a `.codegraph/` index, locate and trace code through codegraph before grep or file reads: the `codegraph_explore` tool when it is available, else the CLI. `codegraph explore <question or symbols>` answers how code works, `codegraph callers <symbol>` and `codegraph impact <symbol>` show what a change reaches, and `codegraph affected <files>` lists the tests it touches. Keep grep for text that is not code (copy, config keys, docs) and for repositories without an index.
+In a repository with a `.codegraph/` index, use codegraph whenever you search beyond one known file for an identifier: its definition, usages, callers, or what a change reaches. This overrides the default of running `grep`, `rg`, or `find` through Bash for those lookups. Use the `codegraph_explore` tool when available, else the CLI: `codegraph explore <question or symbols>`, `codegraph callers <symbol>`, `codegraph impact <symbol>`, and `codegraph affected <files>` for the tests a change touches. Grep stays right for text that is not code (copy, config keys, styles, docs, diffs), for searching inside a file you already know, and for repositories without an index.
+
+## Subagent Model
+
+Before dispatching a subagent, size the task and pick the lightest model that can finish it in one pass, set through the dispatch tool's model option (Claude Code: the `Agent` tool's `model`):
+
+- **Smallest** (`haiku`): lookups, locating files or symbols, summarising known files, mechanical edits with an exact spec.
+- **Mid-tier** (`sonnet`): bounded implementation or review within a few files, with a checkable completion criterion.
+- **Inherit** (leave `model` unset): open-ended design, debugging without a reproduction, cross-cutting changes, or work you will not re-check yourself.
 
 ## Coding Guidelines
 
