@@ -109,6 +109,8 @@ In Create mode:
    let the command produce the real error.
 5. Return the PR URL. If creation fails, report the error and retain the body in
    the response. Do not silently switch to another base or claim success.
+6. After a successful creation, invoke the `review-request` skill with the new
+   PR number.
 
 ## Invariants
 
@@ -117,4 +119,4 @@ In Create mode:
 - Never fabricate tests, screenshots, ticket links, or checklist completion.
 - Keep company-specific conventions subordinate to the repository's template.
 - Never edit, retitle, close, or reopen an existing PR. This skill only drafts,
-  copies, and creates.
+  copies, and creates; review requests belong to `review-request`.

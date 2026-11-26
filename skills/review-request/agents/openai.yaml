@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Request"
+  short_description: "Draft a Slack review request after CI and Copilot finish"
+  default_prompt: "Use $review-request to draft a Slack review request for the current pull request."

@@ -225,6 +225,12 @@ Read-only investigations enter at `understand-feature`.
   creation from the current branch.
 - **Prompt:** `Use pr. Draft a PR description against develop, but do not create it yet.`
 
+### `review-request`
+
+- **Use when:** An open PR needs reviewers pinged on Slack after CI and the
+  Copilot review finish; runs automatically after `pr` creates a PR.
+- **Prompt:** `Use review-request for PR 24494.`
+
 ### `ship`
 
 - **Use when:** A finished, committed feature branch should be linted and
